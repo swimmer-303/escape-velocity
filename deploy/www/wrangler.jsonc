@@ -1,5 +1,6 @@
 // Written with AI assistance (Claude Code). See README "Use of AI tools".
-// The www redirect (redirect.ts). Deploy by hand: npx wrangler deploy -c deploy/www/wrangler.jsonc
+// The www redirect (redirect.ts). GitHub Actions deploys it with the game; by hand:
+// npx wrangler deploy -c deploy/www/wrangler.jsonc. A Custom Domain, so Cloudflare keeps www's DNS record.
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "escape-velocity-www",
@@ -7,5 +8,5 @@
   "compatibility_date": "2026-11-18",
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "www.playescapevelocity.com/*", "zone_name": "playescapevelocity.com" }]
+  "routes": [{ "pattern": "www.playescapevelocity.com", "custom_domain": true }]
 }

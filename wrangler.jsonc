@@ -23,8 +23,9 @@
     "bindings": [{ "name": "API", "class_name": "ApiObject" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApiObject"] }],
-  // The domain's DNS is on Cloudflare (proxied): this route sends every request for it to the Worker,
-  // so nothing reaches the old server the DNS record still names. www redirects here (deploy/www/).
-  "routes": [{ "pattern": "playescapevelocity.com/*", "zone_name": "playescapevelocity.com" }],
+  // A Custom Domain, not a route: Cloudflare makes and keeps the domain's DNS record and certificate
+  // itself, pointed straight at this Worker. (A route needed a hand-made proxied DNS record to exist;
+  // when the old droplet's record was deleted, the site went dark.) www redirects here (deploy/www/).
+  "routes": [{ "pattern": "playescapevelocity.com", "custom_domain": true }],
   "observability": { "enabled": true }
 }
